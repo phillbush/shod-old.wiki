@@ -489,6 +489,8 @@ The previous example binds the following keys to the following commands:
 * **Mod4 + Shift + M**  
   Tile the focused window;
   or make it floating if it was already tiled.
+* **Mod4 + Shift + U**  
+  Call the `unhide.sh` script (see below).
 
 The following is a sample script for
 _dmenu_(1).
