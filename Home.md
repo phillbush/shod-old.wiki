@@ -326,8 +326,7 @@ The following environment variables affect the execution of
 
 ## Resources
 
-.B
-shod
+**shod**
 understands the following X resources.
 
 * **shod.borderWidth**  
