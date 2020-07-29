@@ -12,7 +12,7 @@ shod [-bg] [-f buttons] [-m modifier] [-r buttons]
 
 <a name="description"></a>
 
-## Description
+## DESCRIPTION
 
 **shod**
 is an hybrid (tiling and floating) window manager for X11.
@@ -94,7 +94,7 @@ The columns are displayed one next to the other.
 
 <a name="usage"></a>
 
-## Usage
+## USAGE
 
 Shod has several ways of manipulating windows.
 See the section
@@ -312,7 +312,7 @@ and the size of the neighboring windows.
 
 <a name="environment"></a>
 
-## Environment
+## ENVIRONMENT
 
 The following environment variables affect the execution of
 **shod**
@@ -324,7 +324,7 @@ The following environment variables affect the execution of
 
 <a name="resources"></a>
 
-## Resources
+## RESOURCES
 
 **shod**
 understands the following X resources.
@@ -350,7 +350,7 @@ understands the following X resources.
 
 <a name="exit-status"></a>
 
-## Exit Status
+## EXIT STATUS
 
 
 * **0**
@@ -360,7 +360,7 @@ understands the following X resources.
 
 <a name="examples"></a>
 
-## Examples
+## EXAMPLES
 
 The following is a sample invokation of shod.
 It uses the Mod4 modifier as modifier key (which is normally the Windows key) for resizing and moving windows,
@@ -538,7 +538,7 @@ xargs wmctrl -b toggle,hidden -ir
 
 <a name="see-also"></a>
 
-## See Also
+## SEE ALSO
 
 _dmenu_(1),
 _sxhkd_(1),
@@ -548,7 +548,6 @@ _xprop_(1)
 
 <a name="bugs"></a>
 
-## Bugs
+## BUGS
 
 Yes.
-
