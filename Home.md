@@ -19,7 +19,7 @@ The options are as follows:
 
   If this option is set, shod ignores borders when a single window is maximized on the screen. By default, borders are always drawn, except on fullscreen windows. 
 
-* **-f ** buttons**** 
+* **-f**_buttons_ 
 
   Specify which mouse buttons can be used to focus a window when clicking on it. The *buttons* string is a string of numbers 1 to 5 that specify the mouse buttons 1 to 5. For example, **-f 13** make windows be focused when clicking on them with the mouse buttons 1 and 3 (the left and the right mouse buttons, respectively). Without this option, no mouse button is used to focus window, and Shod uses the focus-follow-cursor focusing style. 
 
@@ -27,11 +27,11 @@ The options are as follows:
 
   If this option is set, shod ignores gaps when a single window is maximized on the screen. By default, gaps are always computed when tiling windows. 
 
-* **-m ** modifier**** 
+* **-m**_modifier_ 
 
   Specify which modifier, from **Mod1** to **Mod5** is used to move and resize windows with the mouse pointer. 
 
-* **-r ** buttons**** 
+* **-r**_buttons_ 
 
   Specify which mouse buttons can be used to raise a window when clicking on it. The *buttons* string is a string of numbers 1 to 5 that specify the mouse buttons 1 to 5. For example, **-r 13** make windows be raised when clicking on them with the mouse buttons 1 and 3 (the left and the right mouse buttons, respectively). Without this option, all mouse buttons raise windows. 
 
@@ -53,9 +53,9 @@ Shod has several ways of manipulating windows. See the section **EXAMPLES** for 
 
 The main method for controlling windows is the mouse. 
 
-The **-f ** buttons**** specifies which mouse buttons can be used to focus a window when clicking on it. If this option is not used, the focus follow the mouse pointer. 
+The **-f**_buttons_ specifies which mouse buttons can be used to focus a window when clicking on it. If this option is not used, the focus follow the mouse pointer. 
 
-The **-r ** buttons**** specifies which mouse buttons can be used to raise a window when clicking on it. If this option is not used, clicking on a window with any mouse button raises it. 
+The **-r**_buttons_ specifies which mouse buttons can be used to raise a window when clicking on it. If this option is not used, clicking on a window with any mouse button raises it. 
 
 Pressing the modifier key specified by the **-m** option and dragging a window with the Button 1 (the left mouse button) will move that window. By default, the modifier is Mod1 (which is normally Alt). 
 
@@ -87,19 +87,19 @@ The **shaded** property is ignored, since **shod** does not have title bars for 
 
 **shod** acts upon other client messages sent to windows and to the root window. Most client messages can be sent via *wmctrl*(1) with a specific option. The options and the message they send are specified below. Note that what **wmctrl** calls “desktop” **shod** calls “workspace”. 
 
-A message sent with the **-s ** NUMBER**** option of *wmctrl*(1) makes **shod** changes the workspace. That is, hide the windows on the current workspace and show the windows on a new workspace. If the workspace is on another monitor, **shod** instead move the pointer to that monitor and focus a window on it. 
+A message sent with the **-s**_NUMBER_ option of *wmctrl*(1) makes **shod** changes the workspace. That is, hide the windows on the current workspace and show the windows on a new workspace. If the workspace is on another monitor, **shod** instead move the pointer to that monitor and focus a window on it. 
 
 A message sent with the **-k on** or **-k off** options of *wmctrl*(1) makes **shod** show or hide the desktop, respectively. 
 
-A message sent with the **-a ** WINDOW**** option of *wmctrl*(1) makes **shod** change the active window. That is, focus and raise the specified window. 
+A message sent with the **-a**_WINDOW_ option of *wmctrl*(1) makes **shod** change the active window. That is, focus and raise the specified window. 
 
-A message sent with the **-c ** WINDOW**** option of *wmctrl*(1) makes **shod** close gently the specified window. 
+A message sent with the **-c**_WINDOW_ option of *wmctrl*(1) makes **shod** close gently the specified window. 
 
-A message sent with the **-e ** POSITION**** option of *wmctrl*(1) makes **shod** change the position and geometry of the specified window. 
+A message sent with the **-e**_POSITION_ option of *wmctrl*(1) makes **shod** change the position and geometry of the specified window. 
 
-A message sent with the **-s ** NUMBER**** option of *wmctrl*(1) makes **shod** send a specified window to a specified workspace. 
+A message sent with the **-s**_NUMBER_ option of *wmctrl*(1) makes **shod** send a specified window to a specified workspace. 
 
-A message sent with the **-t ** NUMBER**** option of *wmctrl*(1) makes shod move the specified window to the specified workspace. 
+A message sent with the **-t**_NUMBER_ option of *wmctrl*(1) makes shod move the specified window to the specified workspace. 
 
 ### Manipulating via configure request
 
