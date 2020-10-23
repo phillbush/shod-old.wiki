@@ -76,7 +76,7 @@ Resizing windows can also be performed by dragging a window border with the Butt
 The _wmctrl_(1) utility can be used to set window properties, and **shod** respects and sets those properties in different ways. For example, running the following command toggles the sticky option on the active window. 
 
 ```
-$ wmctrl -r :ACTIVE: -b toggle,sticky 
+$ wmctrl -r :ACTIVE: -b toggle,sticky
 ```
 
 If the **sticky** property is set on a window, this window is displayed on all workspaces of the monitor the window is in. 
@@ -220,68 +220,68 @@ The following environment variables affect the execution of **shod**
 The following is a sample invokation of shod. It uses the Mod4 modifier as modifier key (which is normally the Windows key) for resizing and moving windows, uses the Button1 (left mouse button) and Button3 (right mouse button) for focusing windows, and the Button1 for raising them. It also ignores gaps and borders when there is only a single tiled window, for optimizing the space. 
 
 ```
-$ shod -m Mod4 -f 13 -r 1 -g -b 
+$ shod -m Mod4 -f 13 -r 1 -g -b
 ```
 
 The following is a sample content of the **.xinitrc** file. It first invokes four dockapps; and then invokes shod, telling it to map the two of the dockapps at the beginning of the dock, in the order specified. The two unlisted dockapps (bubblemon and wmcube) will appear at the end of the dock, in the order they are mapped to the screen. 
 
 ```
-wmwlmon 
-wmcube 
-wmclock 
-bubblemon 
-exec shod -d "wmclock;wmwlmon" 
+wmwlmon
+wmcube
+wmclock
+bubblemon
+exec shod -d "wmclock;wmwlmon"
 ```
 
 The following is a sample configuration for X resources. It must be placed in **$HOME/.Xresources** or **$HOME/.Xdefaults** or other file called by _xrdb_(1). This example makes shod draw a 3 pixels wide border around windows, and a 7 pixels wide gap around and between tiled windows. It sets the color of the border of urgent windows to red; the border of the focused window to blue; and the border of regular windows to gray. It also sets a 64-pixel width dock to be below windows, at the right edge of the screen, and map dockapps from the end (bottom of the dock) to the beginning (top of the dock). 
 
 ```
-shod.borderWidth:   3 
-shod.gapLeft:       7 
-shod.gapRight:      7 
-shod.gapTop:        7 
-shod.gapBottom:     7 
-shod.gapInner:      7 
-shod.urgent:        #cc0000 
-shod.focused:       #3465a4 
-shod.unfocused:     #555753 
-shod.dockWidth:     64 
-shod.dockMode:      Below 
-shod.dockSide:      Right 
-shod.dockPlace:     End 
-shod.dockInverse:   True 
+shod.borderWidth:   3
+shod.gapLeft:       7
+shod.gapRight:      7
+shod.gapTop:        7
+shod.gapBottom:     7
+shod.gapInner:      7
+shod.urgent:        #cc0000
+shod.focused:       #3465a4
+shod.unfocused:     #555753
+shod.dockWidth:     64
+shod.dockMode:      Below
+shod.dockSide:      Right
+shod.dockPlace:     End
+shod.dockInverse:   True
 ```
 
 The following is a sample configuration for _sxhkd_(1), a program that binds keypresses (or key releases) to commands. This example uses _wmctrl_(1) for sending EWMH hints to **shod.** It uses _wmv_(1) and _wrs_(1) for moving and resizing windows, respectively. And it also uses _pfw_(1) to obtain the numeric ID of the focused window. _wmv_(1), _wrs_(1), and _pfw_(1) are utilities from the _wmutils_(1) set of window manipulation utilities. 
 
 ```
-# Start terminal (urxvt) 
-mod4 + Enter 
-	xterm 
+# Start terminal (urxvt)
+mod4 + Enter
+	xterm
 
-# Killing windows 
-mod4 + shift + q 
-	wmctrl -c :ACTIVE: 
+# Killing windows
+mod4 + shift + q
+	wmctrl -c :ACTIVE:
 
-# Workspace 
-mod4 + {1,2,3,4,5,6,7,8,9,0} 
-	wmctrl -s {0,1,2,3,4,5,6,7,8,9} 
-mod4 + shift + {1,2,3,4,5,6,7,8,9,0} 
-	wmctrl -r :ACTIVE: -t {0,1,2,3,4,5,6,7,8,9} 
+# Workspace
+mod4 + {1,2,3,4,5,6,7,8,9,0}
+	wmctrl -s {0,1,2,3,4,5,6,7,8,9}
+mod4 + shift + {1,2,3,4,5,6,7,8,9,0}
+	wmctrl -r :ACTIVE: -t {0,1,2,3,4,5,6,7,8,9}
 
-# Resize/move windows 
-mod4 + {c, v, shift + c, shift + v} 
-	wrs {-25 0, 0 -25, +25 0, 0 +25} $(pfw) 
-mod4 + shift + {h, j, k, l} 
-	wmv {-10 0, 0 10, 0 -10, 10 0} $(pfw) 
+# Resize/move windows
+mod4 + {c, v, shift + c, shift + v}
+	wrs {-25 0, 0 -25, +25 0, 0 +25} $(pfw)
+mod4 + shift + {h, j, k, l}
+	wmv {-10 0, 0 10, 0 -10, 10 0} $(pfw)
 
-# Change window status to sticky/above/below/minimized/fullscreen/maximized 
-mod4 + shift + {s, a, b, z, f, m} 
-	wmctrl -r :ACTIVE: -b toggle,{sticky,above,below,hidden,fullscreen,maximized_vert} 
+# Change window status to sticky/above/below/minimized/fullscreen/maximized
+mod4 + shift + {s, a, b, z, f, m}
+	wmctrl -r :ACTIVE: -b toggle,{sticky,above,below,hidden,fullscreen,maximized_vert}
 
-# Call the unhide.sh script 
-mod4 + shift + u 
-	unhide.sh 
+# Call the unhide.sh script
+mod4 + shift + u
+	unhide.sh
 ```
 
 The previous example binds the following keys to the following commands: 
@@ -365,40 +365,40 @@ The previous example binds the following keys to the following commands:
 The following is a sample script for _dmenu_(1). This script lists the hidden (minimized) windows and unhides the selected one. This script uses _xprop_(1) to obtain the X properties set by **shod.** 
 
 ```
-#!/bin/sh 
+#!/bin/sh
 
-lsw() { 
-	xprop -notype -f "_NET_CLIENT_LIST" 0x ' $0+\n' -root "_NET_CLIENT_LIST" |\ 
-	cut -d' ' -f2- |\ 
-	sed 's/, */\ 
-/g' 
-} 
+lsw() {
+	xprop -notype -f "_NET_CLIENT_LIST" 0x ' $0+\n' -root "_NET_CLIENT_LIST" |\
+	cut -d' ' -f2- |\
+	sed 's/, */\
+/g'
+}
 
-ishidden() { 
-	xprop -notype -f "_NET_WM_STATE" 32a ' $0+\n' -id "$1" "_NET_WM_STATE" |\ 
-	cut -d' ' -f2- |\ 
-	sed 's/, */\ 
-/g' | grep -q "_NET_WM_STATE_HIDDEN" 
-} 
+ishidden() {
+	xprop -notype -f "_NET_WM_STATE" 32a ' $0+\n' -id "$1" "_NET_WM_STATE" |\
+	cut -d' ' -f2- |\
+	sed 's/, */\
+/g' | grep -q "_NET_WM_STATE_HIDDEN"
+}
 
-printname() { 
-	name="$(xprop -notype -f "_NET_WM_NAME" 8s ' $0+\n' -id "$1" "_NET_WM_NAME" 2>/dev/null)" 
-	[ "$(echo $name)" = "_NET_WM_NAME: not found." ] && \ 
-	name="$(xprop -notype -f "WM_NAME" 8s ' $0+\n' -id "$1" "WM_NAME" 2>/dev/null)" 
+printname() {
+	name="$(xprop -notype -f "_NET_WM_NAME" 8s ' $0+\n' -id "$1" "_NET_WM_NAME" 2>/dev/null)"
+	[ "$(echo $name)" = "_NET_WM_NAME: not found." ] && \
+	name="$(xprop -notype -f "WM_NAME" 8s ' $0+\n' -id "$1" "WM_NAME" 2>/dev/null)"
 
-	echo $name |\ 
-	cut -d' ' -f2- |\ 
-	sed 's/, */\ 
-/g' 
-} 
+	echo $name |\
+	cut -d' ' -f2- |\
+	sed 's/, */\
+/g'
+}
 
-for win in $(lsw) 
-do 
-	ishidden $win && printf "%s: " $win && printname $win 
-done |\ 
-dmenu -i -l 8 -p "unhide window:" |\ 
-cut -d: -f1 |\ 
-xargs wmctrl -b toggle,hidden -ir 
+for win in $(lsw)
+do
+	ishidden $win && printf "%s: " $win && printname $win
+done |\
+dmenu -i -l 8 -p "unhide window:" |\
+cut -d: -f1 |\
+xargs wmctrl -b toggle,hidden -ir
 ```
 
 ## SEE ALSO
