@@ -18,7 +18,7 @@
 Each window has one of the following four states: 
 * Minimized 
 
-  Minimized windows belong to no monitor or desktop. When a minimized window is unminimized, it goes becomes a normal window on the focused desktop of the focused monitor. 
+  Minimized windows belong to no monitor or desktop. Minimized windows are not shown on the screen. When a minimized window is unminimized, it becomes a normal window on the focused desktop of the focused monitor. 
 * Sticky 
 
   Sticky windows belong only to a monitor; but they do not belong to any desktop. Instead, they are "sticked" to the monitor, and they appear on the screen no matter which desktop is focused on that monitor. 
