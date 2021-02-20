@@ -31,7 +31,7 @@ Each window has one of the following four states:
 
 A non-minimized window can also be made fullscreen. A floating (sticky or normal) window can also be raised above other floating windows or lowered below other floating windows. 
 
-When a new window spawns, it is set as **Normal**, and it is placed in an unoccupied region of the monitor. The window in a monitor is spawned in the center of the monitor. 
+When a new window spawns, it is set as **Normal**, and it is placed in an unoccupied region of the monitor. The first window in a monitor is spawned in the center of the monitor. 
 
 The window stacking order is the following (from bottom-to-top): 
 * Tiled windows appear below any other windows. 
