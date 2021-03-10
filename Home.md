@@ -11,7 +11,7 @@
 
 ## DESCRIPTION
 
-**shod** is an hybrid (tiling and floating) multimonitor X11 window manager. **shod** sets no keybindings; reads no configuration other than X resources; and works only via mouse with a given key modifier (Alt by default) and by responding to client messages with EWMH hints (so you have to use _wmctrl_(1) to control shod). 
+**shod** is an hybrid (tiling and floating) reparenting and themeable multimonitor X11 window manager. **shod** sets no keybindings; reads no configuration other than X resources; and works only via mouse with a given key modifier (Alt by default) and by responding to client messages with EWMH hints (so you have to use _wmctrl_(1) to control shod). 
 
 **shod** maintains one monitor for each physical monitor found by _Xinerama_(1). One of the monitors is the focused one, where new windows go to when they are created. Each monitor contains a set of desktops. One of the desktops of a monitor is the focused desktop for that monitor. **shod** manages desktop just like how GNOME implements “actions”. If a window is open on the last empty desktop, **shod** creates a new empty desktop on that monitor. When a desktop has no window, this desktop is deleted. 
 
@@ -87,7 +87,7 @@ All other properties are ignored.
 
 ### Manipulating via configure request
 
-**shod** acts upon configure request events sent to windows via utilities by resizing and moving windows just as if the user have resized or moved them with the mouse. For more information, on how to do this, see the manual of these utilities. 
+**shod** acts upon configure request events sent to windows via by resizing and moving windows just as if the user have resized or moved them with the mouse. 
 
 When a window is moved from one monitor to another, that window moves from the desktop it is in to the focused desktop of the monitor it is moved to. 
 
@@ -95,11 +95,11 @@ When a window is moved from one monitor to another, that window moves from the d
 
 When a window is maximized, it is tiled by **shod**. A tiled window behaves differently of regular windows. The tiled windows are organized in columns. Each tiled window ocupies a row in a column. 
 
-In order to move a tiled window from one column to another just move the window left or right with _wmctrl_(1). This will move the window from its current column to the column to its left or right, or it will create a new column, if needed. 
+In order to move a tiled window from one column to another just move the window left or right with _wmctrl_(1) or with the mouse. This will move the window from its current column to the column to its left or right, or it will create a new column, if needed. 
 
-In order to move a tiled window up or down a column, just move the window up or down with _wmctrl_(1). 
+In order to move a tiled window up or down a column, just move the window up or down with _wmctrl_(1) or with the mouse. 
 
-Resizing a tiled window with _wmctrl_(1) or with the Modifier plus the mouse button 3 will change the size of the window, the size of the column it is in, and the size of the neighboring windows. 
+Resizing a tiled window with _wmctrl_(1) or with the mouse will change the size of the window, the size of the column it is in, and the size of the neighboring windows. 
 
 ## ENVIRONMENT
 
@@ -114,6 +114,12 @@ The following environment variables affect the execution of **shod**
 * **shod.borderWidth** 
 
   The size in pixels of the border around windows. 
+* **shod.cornerWidth** 
+
+  The size in pixels of the corners of the windows. 
+* **shod.decoration** 
+
+  Path to a .xpm file containing the border decorations. If this resource is not present, or if the .xpm file is not in the correct format, **shod** use solid colors for the borders instead. A sample .xpm file is distributed with shod. The resources **shod.borderWidth** and **shod.cornerWidth** should be set accordingly to the size of the decoration on the .xpm file. 
 * **shod.gapOuter** 
 
   The gap in pixels between the sides of the monitor and the windows. 
